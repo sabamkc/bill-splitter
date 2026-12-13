@@ -24,7 +24,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/), for example:
 
 - `feat: add tip percentage input`
 - `fix: reject bill amounts with three decimal places`
-- `chore: bump eslint to 9.x`
+- `chore: bump vitest to 5.x`
 
 ## Standards
 

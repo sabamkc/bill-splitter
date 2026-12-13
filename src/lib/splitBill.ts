@@ -13,10 +13,10 @@ export interface SplitInput {
 }
 
 export interface SplitResult {
-  tipCents: Cents
-  totalCents: Cents
+  readonly tipCents: Cents
+  readonly totalCents: Cents
   /** One entry per person. Entries differ by at most one cent and sum to `totalCents`. */
-  shares: Cents[]
+  readonly shares: readonly Cents[]
 }
 
 /**

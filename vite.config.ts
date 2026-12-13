@@ -19,7 +19,13 @@ const CONTENT_SECURITY_POLICY = [
   "form-action 'self'",
 ].join('; ')
 
-/** Injects the CSP <meta> tag into index.html for production builds only. */
+const CHARSET_TAG = '<meta charset="UTF-8" />'
+
+/**
+ * Injects the CSP <meta> tag into index.html for production builds only. The tag goes straight
+ * after the charset declaration, which must stay first in <head>. If the anchor is missing the
+ * build fails, so the page can never ship without its policy.
+ */
 function contentSecurityPolicy(): Plugin {
   return {
     name: 'content-security-policy',
@@ -27,10 +33,11 @@ function contentSecurityPolicy(): Plugin {
     transformIndexHtml: {
       order: 'post',
       handler(html) {
-        return html.replace(
-          '<head>',
-          `<head>\n    <meta http-equiv="Content-Security-Policy" content="${CONTENT_SECURITY_POLICY}" />`,
-        )
+        if (!html.includes(CHARSET_TAG)) {
+          throw new Error(`index.html must contain ${CHARSET_TAG} so the CSP can be injected`)
+        }
+        const policyTag = `<meta http-equiv="Content-Security-Policy" content="${CONTENT_SECURITY_POLICY}" />`
+        return html.replace(CHARSET_TAG, `${CHARSET_TAG}\n    ${policyTag}`)
       },
     },
   }

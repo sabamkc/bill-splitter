@@ -8,11 +8,16 @@
  */
 export type Cents = number & { readonly __brand: 'Cents' }
 
-/** Validates an integer number of cents and brands it. Throws if it is not a safe integer. */
+/**
+ * The only way to create a Cents value. Accepts whole, non-negative, safe integers
+ * and throws a RangeError for anything else.
+ */
 export function toCents(value: number): Cents {
-  if (!Number.isSafeInteger(value)) {
-    throw new RangeError(`Cents must be a safe integer, received ${String(value)}`)
+  if (!Number.isSafeInteger(value) || value < 0) {
+    throw new RangeError(`Cents must be a non-negative safe integer, received ${String(value)}`)
   }
+  // The single type assertion in the codebase. The value was validated just above.
+  // eslint-disable-next-line @typescript-eslint/consistent-type-assertions -- brand creation
   return value as Cents
 }
 

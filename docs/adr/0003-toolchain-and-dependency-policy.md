@@ -24,6 +24,7 @@ Choosing tool versions for an enterprise project means checking the whole toolch
 - **Vitest + Testing Library + axe-core** for tests, with coverage thresholds of 90% (lines, functions, statements) and 85% (branches).
 - **Prettier** for formatting. Its check runs in CI.
 - **Dependabot** runs weekly, with a 7-day cooldown on npm and GitHub Actions updates.
+- **Dependency audit** fails on moderate or higher advisories, both locally (`.npmrc`) and in CI, so the two always agree.
 
 ## Consequences
 

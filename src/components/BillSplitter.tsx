@@ -58,6 +58,12 @@ export function BillSplitter() {
       ? splitBill({ billCents: bill.cents, tipPercent, people })
       : null
 
+  // Only say "enter a bill" when the bill is empty. Otherwise point at the field that needs fixing.
+  const idleMessage =
+    billText.trim() === ''
+      ? 'Enter a bill amount to see the split.'
+      : 'Fix the highlighted fields to see the split.'
+
   return (
     <section className="card" aria-labelledby={headingId}>
       <h2 id={headingId}>Split the bill</h2>
@@ -157,7 +163,7 @@ export function BillSplitter() {
             </ol>
           </>
         ) : (
-          <p>Enter a bill amount to see the split.</p>
+          <p>{idleMessage}</p>
         )}
       </div>
     </section>

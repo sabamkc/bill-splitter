@@ -82,6 +82,29 @@ describe('BillSplitter', () => {
     expect(screen.getByLabelText('Number of people')).toHaveAttribute('aria-invalid', 'true')
   })
 
+  it('accepts a trailing decimal point while the user is still typing', async () => {
+    const user = userEvent.setup()
+    render(<BillSplitter />)
+
+    await user.type(screen.getByLabelText('Bill amount (USD)'), '45.')
+
+    // 45.00 + 15% tip = 51.75, split two ways: 25.88 and 25.87
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByText('$51.75')).toBeInTheDocument()
+  })
+
+  it('asks the user to fix the fields when a tip is missing', async () => {
+    const user = userEvent.setup()
+    render(<BillSplitter />)
+
+    await user.type(screen.getByLabelText('Bill amount (USD)'), '45.50')
+    await user.clear(screen.getByLabelText('Tip (%)'))
+
+    expect(screen.getByRole('alert')).toHaveTextContent('from 0 to 100')
+    expect(screen.getByText('Fix the highlighted fields to see the split.')).toBeInTheDocument()
+    expect(screen.queryByText('$52.33')).not.toBeInTheDocument()
+  })
+
   it('has no accessibility violations in its initial state', async () => {
     const { container } = render(<BillSplitter />)
 

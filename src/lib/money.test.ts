@@ -6,7 +6,7 @@ describe('toCents', () => {
     expect(toCents(5233)).toBe(5233)
   })
 
-  it.each([1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.MAX_SAFE_INTEGER + 1])(
+  it.each([-1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.MAX_SAFE_INTEGER + 1])(
     'rejects %s',
     (value) => {
       expect(() => toCents(value)).toThrow(RangeError)
