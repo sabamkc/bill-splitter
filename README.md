@@ -27,19 +27,19 @@ Open http://localhost:5173/bill-splitter/.
 
 ## Scripts
 
-| Command                 | What it does                                             |
-| ----------------------- | -------------------------------------------------------- |
-| `npm run dev`           | Start the development server                             |
-| `npm run build`         | Typecheck and create the production bundle in `dist/`    |
-| `npm run preview`       | Serve the production bundle locally                      |
-| `npm run typecheck`     | TypeScript type checking (strict mode)                   |
-| `npm run lint`          | ESLint with type-aware rules, zero warnings allowed      |
-| `npm run format`        | Format all files with Prettier                           |
-| `npm run format:check`  | Fail if any file is not formatted                        |
-| `npm run test`          | Run the test suite once                                  |
-| `npm run test:watch`    | Run tests in watch mode                                  |
-| `npm run test:coverage` | Run tests with coverage thresholds                       |
-| `npm run check`         | Everything CI runs: format, lint, types, coverage, build |
+| Command                 | What it does                                          |
+| ----------------------- | ----------------------------------------------------- |
+| `npm run dev`           | Start the development server                          |
+| `npm run build`         | Typecheck and create the production bundle in `dist/` |
+| `npm run preview`       | Serve the production bundle locally                   |
+| `npm run typecheck`     | TypeScript type checking (strict mode)                |
+| `npm run lint`          | ESLint with type-aware rules, zero warnings allowed   |
+| `npm run format`        | Format all files with Prettier                        |
+| `npm run format:check`  | Fail if any file is not formatted                     |
+| `npm run test`          | Run the test suite once                               |
+| `npm run test:watch`    | Run tests in watch mode                               |
+| `npm run test:coverage` | Run tests with coverage thresholds                    |
+| `npm run check`         | Everything CI runs, except the dependency audit       |
 
 ## Project structure
 
@@ -57,8 +57,8 @@ docs/adr/       Architecture Decision Records
 - **Strict TypeScript** with `noUncheckedIndexedAccess` and `noImplicitOverride`.
 - **Money as integers.** All amounts are cents, never floating-point dollars. See [ADR 0001](docs/adr/0001-store-money-as-integer-cents.md).
 - **Coverage thresholds:** 90% for lines, functions and statements, and 85% for branches.
-- **Accessibility:** automated axe checks run on the UI in every test run.
-- **Pinned dependencies:** exact versions, a committed lockfile, and a 7-day minimum release age. See [ADR 0003](docs/adr/0003-toolchain-and-dependency-policy.md).
+- **Accessibility:** axe-core checks (colour contrast excluded) run in the App and BillSplitter tests.
+- **Pinned dependencies:** exact versions, a committed lockfile, and a 7-day minimum release age, which Dependabot's cooldown also enforces for automated updates. See [ADR 0003](docs/adr/0003-toolchain-and-dependency-policy.md).
 
 ## Deployment
 

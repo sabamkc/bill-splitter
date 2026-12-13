@@ -22,7 +22,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('Unhandled error in the UI', error, info.componentStack)
+    console.error('Render error caught by ErrorBoundary', error, info.componentStack)
   }
 
   override render(): ReactNode {

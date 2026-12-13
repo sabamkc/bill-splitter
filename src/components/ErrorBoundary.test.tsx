@@ -33,7 +33,7 @@ describe('ErrorBoundary', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong')
     expect(consoleSpy).toHaveBeenCalledWith(
-      'Unhandled error in the UI',
+      'Render error caught by ErrorBoundary',
       expect.objectContaining({ message: 'Simulated rendering failure' }),
       expect.any(String),
     )

@@ -1,7 +1,7 @@
 /**
  * Money is stored as an integer number of cents. Binary floating point cannot
- * represent most decimal amounts exactly (0.1 + 0.2 !== 0.3), so dollar values
- * are never used in arithmetic.
+ * represent most decimal amounts exactly (0.1 + 0.2 !== 0.3), so amounts are never added,
+ * split or compared as dollars. Dollars appear only in `formatCents`, for display.
  *
  * The brand stops a plain `number` (for example a percentage) being passed
  * where an amount is expected. Use `toCents` to create one.
