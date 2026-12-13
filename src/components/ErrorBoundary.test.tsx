@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ErrorBoundary } from './ErrorBoundary'
 
 function AlwaysThrows(): never {
@@ -7,6 +7,10 @@ function AlwaysThrows(): never {
 }
 
 describe('ErrorBoundary', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
   it('renders its children when nothing fails', () => {
     render(
       <ErrorBoundary>
@@ -28,6 +32,10 @@ describe('ErrorBoundary', () => {
     )
 
     expect(screen.getByRole('alert')).toHaveTextContent('Something went wrong')
-    consoleSpy.mockRestore()
+    expect(consoleSpy).toHaveBeenCalledWith(
+      'Unhandled error in the UI',
+      expect.objectContaining({ message: 'Simulated rendering failure' }),
+      expect.any(String),
+    )
   })
 })

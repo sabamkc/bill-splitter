@@ -9,9 +9,10 @@ interface ErrorBoundaryState {
 }
 
 /**
- * Stops a rendering error from blanking the whole page. Shows a plain message instead.
- * Send `componentDidCatch` to your error-reporting service (for example Sentry) when you
- * add one. Never include user-entered amounts in reports.
+ * Stops a rendering error from blanking the whole page and shows a plain message instead.
+ * The error and its component stack are logged to the console. When an error-reporting service
+ * is added (for example Sentry), send them from `componentDidCatch`. Do not send user-entered
+ * amounts to any reporting service.
  */
 export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
   override state: ErrorBoundaryState = { hasError: false }
@@ -21,7 +22,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   override componentDidCatch(error: Error, info: ErrorInfo): void {
-    console.error('Unhandled error in the UI', error.name, info.componentStack)
+    console.error('Unhandled error in the UI', error, info.componentStack)
   }
 
   override render(): ReactNode {

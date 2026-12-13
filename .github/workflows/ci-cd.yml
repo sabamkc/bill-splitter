@@ -41,6 +41,12 @@ jobs:
       - name: Format, lint, typecheck, test with coverage, and build
         run: npm run check
 
+      - name: Confirm the built page has its CSP and app root
+        # Fails the job if the policy or the mount point is missing from what would be deployed.
+        run: |
+          grep -q 'http-equiv="Content-Security-Policy"' dist/index.html
+          grep -q 'id="root"' dist/index.html
+
       - name: Package the verified build for Pages
         # Only the output of this verified build is deployed. The deploy job runs no npm code.
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

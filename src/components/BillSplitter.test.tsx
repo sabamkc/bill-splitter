@@ -17,6 +17,7 @@ describe('BillSplitter', () => {
     render(<BillSplitter />)
 
     expect(screen.getByText('Enter a bill amount to see the split.')).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
   it('splits the bill with tip and shows each share', async () => {
@@ -57,7 +58,7 @@ describe('BillSplitter', () => {
     await user.type(input, '12.345')
 
     const alert = screen.getByRole('alert')
-    expect(alert).toHaveTextContent('at most two decimal places')
+    expect(alert).toHaveTextContent('at most 2 decimal places')
     expect(input).toHaveAttribute('aria-invalid', 'true')
     expect(input).toHaveAttribute('aria-describedby', alert.id)
   })
@@ -105,6 +106,46 @@ describe('BillSplitter', () => {
     expect(screen.queryByText('$52.33')).not.toBeInTheDocument()
   })
 
+  it('rejects a tip above 100 percent', async () => {
+    const user = userEvent.setup()
+    render(<BillSplitter />)
+
+    const tip = screen.getByLabelText('Tip (%)')
+    await user.clear(tip)
+    await user.type(tip, '150')
+
+    expect(screen.getByRole('alert')).toHaveTextContent('from 0 to 100')
+    expect(tip).toHaveAttribute('aria-invalid', 'true')
+  })
+
+  it('accepts exactly 50 people and rejects 0', async () => {
+    const user = userEvent.setup()
+    render(<BillSplitter />)
+
+    await user.type(screen.getByLabelText('Bill amount (USD)'), '100')
+    const people = screen.getByLabelText('Number of people')
+    await user.clear(people)
+    await user.type(people, '50')
+
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(50)
+
+    await user.clear(people)
+    await user.type(people, '0')
+
+    expect(screen.getByRole('alert')).toHaveTextContent('from 1 to 50')
+  })
+
+  it('has no accessibility violations while an error is shown', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<BillSplitter />)
+
+    await user.type(screen.getByLabelText('Bill amount (USD)'), '12.345')
+
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+    await expectNoAccessibilityViolations(container)
+  })
+
   it('has no accessibility violations in its initial state', async () => {
     const { container } = render(<BillSplitter />)
 
@@ -117,6 +158,7 @@ describe('BillSplitter', () => {
 
     await user.type(screen.getByLabelText('Bill amount (USD)'), '45.50')
 
+    expect(screen.getByRole('heading', { name: 'Each person pays' })).toBeInTheDocument()
     await expectNoAccessibilityViolations(container)
   })
 })

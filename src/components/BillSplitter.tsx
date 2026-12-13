@@ -7,7 +7,8 @@ const DEFAULT_TIP_PERCENT = '15'
 const DEFAULT_PEOPLE = '2'
 
 const AMOUNT_ERROR_MESSAGES = {
-  invalid: 'Enter an amount such as 45 or 45.50, with at most two decimal places.',
+  invalid:
+    'Enter digits only, such as 45 or 45.50: up to 7 whole-dollar digits and at most 2 decimal places.',
   zero: 'The bill must be more than $0.00.',
 } as const
 

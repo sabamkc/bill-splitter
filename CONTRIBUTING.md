@@ -14,7 +14,7 @@ npm run dev        # starts the app at http://localhost:5173/bill-splitter/
 
 1. Create a branch from an up-to-date `main`: `feat/<short-name>`, `fix/<short-name>` or `chore/<short-name>`.
 2. Write the test first where practical, then the code.
-3. Run `npm run check` before you push. It runs the same checks as CI.
+3. Run `npm run check` before you push. It runs the same checks as CI, except the dependency audit (`npm audit --audit-level=moderate`), which CI runs separately.
 4. Open a pull request using the template. CI job `verify` must pass.
 5. Squash-merge once approved and green. Merges to `main` deploy automatically.
 

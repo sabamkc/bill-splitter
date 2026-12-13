@@ -23,6 +23,22 @@ describe('splitBill', () => {
     expect(result.totalCents).toBe(5233)
   })
 
+  it('handles a 100 percent tip', () => {
+    // 45.50 + 100% tip = 91.00, which is a single share
+    const result = splitBill({ billCents: toCents(4550), tipPercent: 100, people: 1 })
+
+    expect(result.tipCents).toBe(4550)
+    expect(result.totalCents).toBe(9100)
+    expect(result.shares).toEqual([9100])
+  })
+
+  it('returns one share equal to the total for a single person', () => {
+    // 12.34 + 10% tip (1.234 rounds to 1.23) = 13.57
+    const result = splitBill({ billCents: toCents(1234), tipPercent: 10, people: 1 })
+
+    expect(result.shares).toEqual([1357])
+  })
+
   it('always sums to the exact total, with shares differing by at most one cent', () => {
     for (let billCents = 0; billCents <= 2000; billCents += 37) {
       for (let tipPercent = 0; tipPercent <= MAX_TIP_PERCENT; tipPercent += 5) {
@@ -35,6 +51,7 @@ describe('splitBill', () => {
           const sum = shares.reduce((acc, share) => acc + share, 0)
           const spread = Math.max(...shares) - Math.min(...shares)
 
+          expect(shares).toHaveLength(people)
           expect(sum).toBe(totalCents)
           expect(spread).toBeLessThanOrEqual(1)
         }
